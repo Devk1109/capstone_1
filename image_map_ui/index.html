@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-default-mode="sensor">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOAA Image Mapper | Mission Control</title>
+  <link rel="stylesheet" href="/UI/nocapp-add-on-work/static/style.css">
+  <link rel="stylesheet" href="/image_map_ui/app.css?v=geometry-3">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <header class="hud-header">
+    <div class="header-left">
+      <div class="satellite-badge"><span class="pulsing-dot"></span><span class="sat-id">NOAA-19</span><span class="sensor-tag">AVHRR/3</span></div>
+      <h1 class="hud-title">IMAGE MAPPING <span class="accent-sub">SGP4 GEOREFERENCED SWATH</span></h1>
+    </div>
+    <div class="header-center">
+      <div class="telemetry-pill"><span class="pill-label">CENTER:</span><span class="pill-val accent" id="header-center">Select an image</span></div>
+    </div>
+    <div class="header-right">
+      <div class="system-time"><span class="time-label">CAPTURE TIME (UTC)</span><span class="time-val" id="header-time">—</span></div>
+      <button class="btn btn-primary" id="fit-map">FIT ALL PASSES</button>
+    </div>
+  </header>
+
+  <nav class="hud-nav-bar">
+    <div class="nav-tabs"><span class="nav-tab active">IMAGE OVERLAY ON EARTH</span></div>
+    <div class="nav-status-badge"><span class="badge-status-dot"></span><span class="badge-status-text">PROJECT GEOLOCATION PIPELINE ACTIVE</span></div>
+  </nav>
+
+  <main class="hud-body">
+    <aside class="hud-sidebar">
+      <section class="panel-card">
+        <h2 class="panel-heading">SATELLITE IMAGE</h2>
+        <label class="field-label" for="pass-select">FOCUS PASS</label>
+        <select id="pass-select" class="hud-select full-width"><option>Loading images…</option></select>
+        <div class="meta-row"><span class="meta-k">Capture time</span><span class="meta-v" id="capture-time">—</span></div>
+        <div class="meta-row"><span class="meta-k">Image size</span><span class="meta-v" id="image-size">—</span></div>
+        <div class="meta-row"><span class="meta-k">TLE catalog ID</span><span class="meta-v" id="tle-count">—</span></div>
+      </section>
+
+      <section class="panel-card">
+        <h2 class="panel-heading">OVERLAY CONTROLS</h2>
+        <label class="field-label" for="georeference-mode">GEOREFERENCE MODE</label>
+        <select id="georeference-mode" class="hud-select full-width">
+          <option value="sensor">TLE + sensor geometry</option>
+          <option value="refined">Geometry + bounded coastline refinement</option>
+          <option value="pixel-anchor">Sensor geometry (legacy pixel-anchor alias)</option>
+        </select>
+        <div class="switch-row"><label for="overlay-toggle">Show all passes</label><input id="overlay-toggle" type="checkbox" checked></div>
+        <div class="slider-row">
+          <div class="slider-header"><span>Overlay opacity</span><span id="opacity-value">70%</span></div>
+          <input id="opacity-slider" class="hud-slider" type="range" min="0" max="100" value="70">
+        </div>
+        <div class="quick-btns">
+          <button class="btn btn-sm btn-accent btn-block" id="fit-swath">FIT IMAGE EXTENT</button>
+        </div>
+      </section>
+
+
+      <section class="panel-card">
+        <h2 class="panel-heading">GEOMETRIC CENTER</h2>
+        <div class="coordinate-list">
+          <div class="coord-item best-item">
+            <div class="coord-title">CENTRAL EARTH-VIEW PIXEL</div>
+            <div class="coord-coords" id="center-coordinate">Waiting for image</div>
+            <div class="coord-desc" id="center-pixel">Row —, Column —</div>
+          </div>
+        </div>
+        <div class="meta-row"><span class="meta-k">Center pixel time</span><span class="meta-v" id="center-time">—</span></div>
+        <div class="meta-row"><span class="meta-k">Selected TLE epoch</span><span class="meta-v" id="tle-epoch">—</span></div>
+      </section>
+
+      <section class="panel-card method-card">
+        <h2 class="panel-heading">MAPPING METHOD</h2>
+        <p class="panel-subtext">Coordinates are calculated with the active project’s timestamp reader, TLE selector, scan calibration, and SGP4 geolocation service. The image is warped to Web Mercator between calculated mesh points.</p>
+        <div id="status" class="status-text" role="status">Loading available images…</div>
+      </section>
+    </aside>
+
+    <section class="hud-main-viewport">
+      <div id="map"></div>
+      <div class="map-top-bar map-toolbar">
+        <span class="toolbar-title">CALCULATED SATELLITE SWATH</span>
+        <span class="mono accent" id="map-readout">Loading passes</span>
+      </div>
+      <div class="map-overlay-badge">
+        <div class="badge-title">GEOREFERENCED IMAGE</div>
+        <div class="badge-sub">WGS-84 project calculations · Web Mercator display</div>
+        <div class="badge-row"><span>Map cursor:</span><strong id="cursor-position">Move over map</strong></div>
+        <div class="badge-row"><span>Overlay:</span><strong id="overlay-resolution">—</strong></div>
+      </div>
+      <div id="loading-mask" class="loading-mask"><div class="loading-card"><span class="pulsing-dot"></span><span id="loading-message">Calculating image footprint…</span></div></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/image_map_ui/app.js?v=geometry-3"></script>
+</body>
+</html>
+

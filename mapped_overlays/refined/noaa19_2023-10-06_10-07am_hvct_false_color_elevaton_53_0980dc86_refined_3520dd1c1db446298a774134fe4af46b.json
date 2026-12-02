@@ -1,0 +1,102 @@
+{
+  "accepted": true,
+  "reason": "passes held-out and displacement checks",
+  "edge_proxy": "luminance gradient; limited water colour",
+  "metric": "coast-to-edge directed mean chamfer in km, capped at 40 km",
+  "fit_bounds": {
+    "time_offset_s": [
+      -3.0,
+      3.0
+    ],
+    "along_track_km": [
+      -6.0,
+      6.0
+    ],
+    "cross_track_scale": [
+      0.991,
+      1.009
+    ],
+    "roll_deg": [
+      -0.28,
+      0.28
+    ]
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "train_km": 5.692967283286064,
+      "holdout_km": 5.887661380117318,
+      "max_shift_km": 0.0,
+      "parameters": {
+        "time_offset_s": 0.0,
+        "along_track_km": 0.0,
+        "cross_track_scale": 1.0,
+        "roll_deg": 0.0
+      }
+    },
+    {
+      "iteration": 1,
+      "train_km": 4.631974378225168,
+      "holdout_km": 5.142201640094039,
+      "max_shift_km": 11.632398548480019,
+      "parameters": {
+        "time_offset_s": 1.3518056079968837,
+        "along_track_km": 0.634532300801629,
+        "cross_track_scale": 1.0012653875290105,
+        "roll_deg": 0.008834012693140776
+      }
+    },
+    {
+      "iteration": 2,
+      "train_km": 4.597821140466202,
+      "holdout_km": 5.054052690881146,
+      "max_shift_km": 13.79064851662635,
+      "parameters": {
+        "time_offset_s": 1.5286189839932454,
+        "along_track_km": 1.081943080330144,
+        "cross_track_scale": 1.0013664549628305,
+        "roll_deg": 0.01978889853499016
+      }
+    },
+    {
+      "iteration": 3,
+      "train_km": 4.597830560131118,
+      "holdout_km": 5.056090310091949,
+      "max_shift_km": 13.801724927123338,
+      "parameters": {
+        "time_offset_s": 1.529247593353252,
+        "along_track_km": 1.0747209185473137,
+        "cross_track_scale": 1.001371591966828,
+        "roll_deg": 0.0197521187044211
+      }
+    }
+  ],
+  "proposed": {
+    "time_offset_s": 1.529247593353252,
+    "along_track_km": 1.0747209185473137,
+    "cross_track_scale": 1.001371591966828,
+    "roll_deg": 0.0197521187044211
+  },
+  "applied": {
+    "time_offset_s": 1.529247593353252,
+    "along_track_km": 1.0747209185473137,
+    "cross_track_scale": 1.001371591966828,
+    "roll_deg": 0.0197521187044211
+  },
+  "holdout_before_km": 5.887661380117318,
+  "holdout_after_km": 5.056090310091949,
+  "train_before_km": 5.692967283286064,
+  "train_after_km": 4.597830560131118,
+  "max_proposed_displacement_km": 13.801724927123338,
+  "displacement_limit_km": 25.0,
+  "high_error": false,
+  "reference_samples": 2200,
+  "detected_edges": 107418,
+  "train_samples": 1186,
+  "holdout_samples": 608,
+  "candidate_edges": 7575,
+  "proposed_train_km": 4.597830560131118,
+  "proposed_holdout_km": 5.056090310091949,
+  "stop_reason": "Optimization terminated successfully.",
+  "displaced_control_km": 6.995202631138286
+}

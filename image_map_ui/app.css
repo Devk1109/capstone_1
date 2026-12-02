@@ -1,0 +1,26 @@
+.field-label { display: block; margin: 10px 0 5px; color: var(--text-muted); font: 10px var(--font-mono); }
+.full-width { width: 100%; }
+.quick-btns { display: flex; flex-direction: column; gap: 8px; }
+.visual-match-card { border-color: var(--accent-cyan); }
+.visual-match-button { display: block; width: 100%; margin-top: 10px; padding: 10px 8px; white-space: normal; }
+.method-card .panel-subtext { margin: 0; }
+.status-text { margin-top: 10px; color: var(--accent-cyan); font: 10px/1.5 var(--font-mono); overflow-wrap: anywhere; }
+.map-toolbar { left: 50%; right: auto; width: max-content; max-width: calc(100% - 36px); transform: translateX(-50%); }
+.toolbar-title { color: #fff; font: 11px var(--font-heading); }
+.map-overlay-badge { pointer-events: none; }
+.loading-mask { position: absolute; inset: 0; z-index: 1200; display: none; place-items: center; background: rgba(5, 10, 20, .48); backdrop-filter: blur(2px); }
+.loading-mask.visible { display: grid; }
+.loading-card { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border: 1px solid var(--accent-cyan); border-radius: 8px; background: rgba(17, 24, 39, .96); color: var(--accent-cyan); font: 12px var(--font-mono); box-shadow: 0 8px 32px #0009; }
+#map { z-index: 1; }
+@media (max-width: 900px) {
+  body { height: auto; min-height: 100vh; overflow: auto; }
+  .hud-header { min-height: 64px; height: auto; flex-wrap: wrap; gap: 8px; padding: 10px; }
+  .header-center { display: none; }
+  .hud-title { font-size: 12px; }
+  .hud-nav-bar { padding: 0 10px; }
+  .hud-body { height: auto; min-height: calc(100vh - 108px); flex-direction: column; overflow: visible; }
+  .hud-sidebar { width: 100%; max-height: none; overflow: visible; }
+  .hud-main-viewport { min-height: 65vh; }
+  .map-overlay-badge { right: 8px; bottom: 8px; min-width: 220px; }
+  .map-toolbar { top: 8px; }
+}

@@ -1,0 +1,90 @@
+{
+  "accepted": false,
+  "reason": "weak training improvement, weak held-out improvement, large held-out residual, ambiguous shoreline compared with displaced coast",
+  "edge_proxy": "luminance gradient; limited water colour",
+  "metric": "coast-to-edge directed mean chamfer in km, capped at 40 km",
+  "fit_bounds": {
+    "time_offset_s": [
+      -3.0,
+      3.0
+    ],
+    "along_track_km": [
+      -6.0,
+      6.0
+    ],
+    "cross_track_scale": [
+      0.991,
+      1.009
+    ],
+    "roll_deg": [
+      -0.28,
+      0.28
+    ]
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "train_km": 8.650357984665128,
+      "holdout_km": 10.814263603411996,
+      "max_shift_km": 0.0,
+      "parameters": {
+        "time_offset_s": 0.0,
+        "along_track_km": 0.0,
+        "cross_track_scale": 1.0,
+        "roll_deg": 0.0
+      }
+    },
+    {
+      "iteration": 1,
+      "train_km": 8.481455986634566,
+      "holdout_km": 11.124240424357133,
+      "max_shift_km": 24.998684966879804,
+      "parameters": {
+        "time_offset_s": 0.0054819975134402146,
+        "along_track_km": -0.048066567165512185,
+        "cross_track_scale": 1.0050784337440066,
+        "roll_deg": -0.003488201744996459
+      }
+    },
+    {
+      "iteration": 2,
+      "train_km": 8.482821019045208,
+      "holdout_km": 11.122215874018787,
+      "max_shift_km": 24.82830773011063,
+      "parameters": {
+        "time_offset_s": -0.009161885975316189,
+        "along_track_km": 0.10389364901458487,
+        "cross_track_scale": 1.005043478680212,
+        "roll_deg": -0.0035565988648999856
+      }
+    }
+  ],
+  "proposed": {
+    "time_offset_s": -0.009161885975316189,
+    "along_track_km": 0.10389364901458487,
+    "cross_track_scale": 1.005043478680212,
+    "roll_deg": -0.0035565988648999856
+  },
+  "applied": {
+    "time_offset_s": 0.0,
+    "along_track_km": 0.0,
+    "cross_track_scale": 1.0,
+    "roll_deg": 0.0
+  },
+  "holdout_before_km": 10.814263603411996,
+  "holdout_after_km": 10.814263603411996,
+  "train_before_km": 8.650357984665128,
+  "train_after_km": 8.650357984665128,
+  "max_proposed_displacement_km": 24.82830773011063,
+  "displacement_limit_km": 25.0,
+  "high_error": true,
+  "reference_samples": 2964,
+  "detected_edges": 69399,
+  "train_samples": 1672,
+  "holdout_samples": 661,
+  "candidate_edges": 9957,
+  "proposed_train_km": 8.482821019045208,
+  "proposed_holdout_km": 11.122215874018787,
+  "stop_reason": "Optimization terminated successfully.",
+  "displaced_control_km": 9.48517198693046
+}

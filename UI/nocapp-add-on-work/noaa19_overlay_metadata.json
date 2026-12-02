@@ -1,0 +1,73 @@
+{
+  "satellite": "NOAA-19",
+  "instrument": "AVHRR/3 (Advanced Very High Resolution Radiometer)",
+  "projection": "EPSG:3857 (WGS-84 Web Mercator Conformal)",
+  "source_resolution": [
+    1040,
+    1597
+  ],
+  "overlay_resolution": [
+    1200,
+    1400
+  ],
+  "bounds": {
+    "south": 6.497615857030607,
+    "north": 57.52797501713625,
+    "west": 50.87864747213695,
+    "east": 101.49978246254233
+  },
+  "selected_best_coordinate": {
+    "name": "Footprint Center (Optical Boresight WGS-84 Intersection)",
+    "latitude": 32.634562930651256,
+    "longitude": 71.06226184830678,
+    "pixel_row": 798,
+    "pixel_col": 502,
+    "timestamp_utc": "2023-10-06T04:28:07+00:00",
+    "selected_as_best": true,
+    "rationale": "Direct ground intersection of the central detector optical axis on the WGS-84 oblate ellipsoid. Anchors active image pixel (row 798, col 502) with zero ellipsoidal height (h = 0.000 m)."
+  },
+  "six_coordinate_pairs": {
+    "pair_1_sub_satellite": {
+      "name": "Sub-Satellite Point (Nadir Orbital Projection)",
+      "latitude": 32.63738941880127,
+      "longitude": 71.06226184830678,
+      "altitude_km": 861.5086325451985,
+      "timestamp_utc": "2023-10-06T04:28:07+00:00"
+    },
+    "pair_2_footprint_center": {
+      "name": "Footprint Center (Optical Boresight WGS-84 Intersection)",
+      "latitude": 32.634562930651256,
+      "longitude": 71.06226184830678,
+      "pixel_row": 798,
+      "pixel_col": 502,
+      "timestamp_utc": "2023-10-06T04:28:07+00:00",
+      "selected_as_best": true,
+      "rationale": "Direct ground intersection of the central detector optical axis on the WGS-84 oblate ellipsoid. Anchors active image pixel (row 798, col 502) with zero ellipsoidal height (h = 0.000 m)."
+    },
+    "pair_3_top_left": {
+      "name": "Swath Top-Left Corner (Row 0, Active Col 48)",
+      "latitude": 56.908925376891105,
+      "longitude": 55.474057250446606,
+      "scan_angle_deg": -55.37
+    },
+    "pair_4_top_right": {
+      "name": "Swath Top-Right Corner (Row 0, Active Col 956)",
+      "latitude": 49.69006725704925,
+      "longitude": 100.99978246254233,
+      "scan_angle_deg": 55.37
+    },
+    "pair_5_bottom_left": {
+      "name": "Swath Bottom-Left Corner (Row 1596, Active Col 48)",
+      "latitude": 11.333086692290731,
+      "longitude": 51.37864747213695,
+      "scan_angle_deg": -55.37
+    },
+    "pair_6_bottom_right": {
+      "name": "Swath Bottom-Right Corner (Row 1596, Active Col 956)",
+      "latitude": 6.997615857030607,
+      "longitude": 78.58533760620463,
+      "scan_angle_deg": 55.37
+    }
+  },
+  "created_at_utc": "2026-10-05T19:31:02.770717+00:00"
+}

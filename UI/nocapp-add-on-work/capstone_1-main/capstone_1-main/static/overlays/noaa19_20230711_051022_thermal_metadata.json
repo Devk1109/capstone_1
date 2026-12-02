@@ -1,0 +1,140 @@
+{
+  "ok": true,
+  "pass_id": "noaa19_20230711_051022_thermal",
+  "satellite": "NOAA-19",
+  "tle_epoch": "2023-07-11 05:10:22+00:00",
+  "source_image": "NOAA19 2023-07-11  10-37AM Thermal Elevaton 14.jpg",
+  "source_resolution": [
+    940,
+    1048
+  ],
+  "overlay_resolution": [
+    2400,
+    2452
+  ],
+  "projection": "EPSG:3857 (WGS-84 Web Mercator Conformal)",
+  "bounds": {
+    "south": 16.355422106740487,
+    "north": 51.92459418412517,
+    "west": 38.652241714180775,
+    "east": 82.10102417242723
+  },
+  "active_pixel_bounds": [
+    0,
+    906
+  ],
+  "selected_best_coordinate": {
+    "name": "Footprint Center (Optical Boresight WGS-84 Intersection)",
+    "latitude": 34.853270140898125,
+    "longitude": 57.34862937506341,
+    "pixel_row": 524,
+    "pixel_col": 470,
+    "timestamp_utc": "2023-07-11T05:14:44+00:00",
+    "selected_as_best": true,
+    "rationale": "Direct ground intersection of the central detector optical axis on the WGS-84 oblate ellipsoid. Anchors active image pixel (row 524, col 470) with zero ellipsoidal height (h = 0.000 m)."
+  },
+  "six_coordinate_pairs": {
+    "pair_1_sub_satellite": {
+      "name": "Sub-Satellite Point (Nadir Orbital Projection)",
+      "latitude": 34.85608524447685,
+      "longitude": 57.34862937506341,
+      "altitude_km": 845.3413484794546,
+      "timestamp_utc": "2023-07-11T05:14:44+00:00"
+    },
+    "pair_2_footprint_center": {
+      "name": "Footprint Center (Optical Boresight WGS-84 Intersection)",
+      "latitude": 34.853270140898125,
+      "longitude": 57.34862937506341,
+      "pixel_row": 524,
+      "pixel_col": 470,
+      "timestamp_utc": "2023-07-11T05:14:44+00:00",
+      "selected_as_best": true,
+      "rationale": "Direct ground intersection of the central detector optical axis on the WGS-84 oblate ellipsoid. Anchors active image pixel (row 524, col 470) with zero ellipsoidal height (h = 0.000 m)."
+    },
+    "pair_3_top_left": {
+      "name": "Swath Top-Left Corner (Row 0, Active Col 0)",
+      "latitude": 51.39099540243257,
+      "longitude": 41.99663902963616,
+      "scan_angle_deg": -55.26
+    },
+    "pair_4_top_right": {
+      "name": "Swath Top-Right Corner (Row 0, Active Col 906)",
+      "latitude": 45.06653217308504,
+      "longitude": 81.60216961731214,
+      "scan_angle_deg": 55.37
+    },
+    "pair_5_bottom_left": {
+      "name": "Swath Bottom-Left Corner (Row 1047, Active Col 0)",
+      "latitude": 21.281916899907735,
+      "longitude": 39.151927648938596,
+      "scan_angle_deg": -55.26
+    },
+    "pair_6_bottom_right": {
+      "name": "Swath Bottom-Right Corner (Row 1047, Active Col 906)",
+      "latitude": 16.85683169599869,
+      "longitude": 66.84889395384545,
+      "scan_angle_deg": 55.37
+    }
+  },
+  "urls": {
+    "georeferenced_swath": "/static/overlays/noaa19_20230711_051022_thermal_georeferenced_swath.png",
+    "raw_vector_overlay": "/static/overlays/noaa19_20230711_051022_thermal_raw_vector_overlay.png",
+    "raw_composite": "/static/overlays/noaa19_20230711_051022_thermal_raw_composite.jpg",
+    "raw_image": "/static/overlays/noaa19_20230711_051022_thermal_raw.jpg"
+  },
+  "processing_time_seconds": 70.12,
+  "created_at_utc": "2026-10-13T09:42:51.123453+00:00",
+  "display_name": "NOAA-19 \u2014 11 Jul 2023 [Thermal IR Channel 4]",
+  "max_elevation_deg": 14,
+  "local_time_ist": "10:37 AM IST",
+  "audio_file": "10-40-22_137349680Hz.wav",
+  "audio_freq_mhz": 137.35,
+  "audio_metadata": {
+    "ok": true,
+    "file_name": "10-40-22_137349680Hz.wav",
+    "file_path": "C:\\Users\\dolli\\OneDrive\\Desktop\\caps_images\\New folder\\10-40-22_137349680Hz.wav",
+    "file_size_bytes": 5176623184,
+    "file_size_gb": 4.821,
+    "container_format": "RF64 (64-bit)",
+    "sample_rate_hz": 2400000,
+    "sample_rate_msps": 2.4,
+    "channels": 2,
+    "channel_type": "Baseband I/Q (Quadrature)",
+    "bits_per_sample": 16,
+    "total_samples": 1294155776,
+    "duration_seconds": 539.23,
+    "duration_formatted": "8m 59s",
+    "center_frequency_hz": 137349680.0,
+    "center_frequency_mhz": 137.34968,
+    "predicted_satellite": "NOAA-19",
+    "start_time_utc": "2023-07-11T05:10:22+00:00",
+    "end_time_utc": "2023-07-11T05:19:21.231573+00:00",
+    "sibling_images": [
+      {
+        "filename": "NOAA19 2023-07-11  10-37AM HVCT False color Elevaton 14.jpg",
+        "path": "C:\\Users\\dolli\\OneDrive\\Desktop\\caps_images\\New folder\\NOAA19 2023-07-11  10-37AM HVCT False color Elevaton 14.jpg",
+        "size_bytes": 365046
+      },
+      {
+        "filename": "NOAA19 2023-07-11  10-37AM MSA Elevaton 14.jpg",
+        "path": "C:\\Users\\dolli\\OneDrive\\Desktop\\caps_images\\New folder\\NOAA19 2023-07-11  10-37AM MSA Elevaton 14.jpg",
+        "size_bytes": 404245
+      },
+      {
+        "filename": "NOAA19 2023-07-11  10-37AM Thermal Elevaton 14.jpg",
+        "path": "C:\\Users\\dolli\\OneDrive\\Desktop\\caps_images\\New folder\\NOAA19 2023-07-11  10-37AM Thermal Elevaton 14.jpg",
+        "size_bytes": 259172
+      },
+      {
+        "filename": "NOAA19 2023-07-11  10-37AM Vegetation Elevaton 14.jpg",
+        "path": "C:\\Users\\dolli\\OneDrive\\Desktop\\caps_images\\New folder\\NOAA19 2023-07-11  10-37AM Vegetation Elevaton 14.jpg",
+        "size_bytes": 560820
+      }
+    ],
+    "primary_image": {
+      "filename": "NOAA19 2023-07-11  10-37AM HVCT False color Elevaton 14.jpg",
+      "path": "C:\\Users\\dolli\\OneDrive\\Desktop\\caps_images\\New folder\\NOAA19 2023-07-11  10-37AM HVCT False color Elevaton 14.jpg",
+      "size_bytes": 365046
+    }
+  }
+}

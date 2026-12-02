@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOAA LEO MISSION CONTROL | High-Precision WGS-84 Georeferencing & Precision Verification</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Header / Top Bar -->
+  <header class="hud-header">
+    <div class="header-left">
+      <div class="satellite-badge">
+        <span class="pulsing-dot"></span>
+        <span class="sat-id">NOAA-19 / NOAA-18</span>
+        <span class="sensor-tag">AVHRR/3</span>
+      </div>
+      <h1 class="hud-title">LEO MISSION CONTROL <span class="accent-sub">WGS-84 GEODETIC ENGINE</span></h1>
+    </div>
+
+    <div class="header-center">
+      <div class="telemetry-pill">
+        <span class="pill-label">ANCHOR TARGET:</span>
+        <span class="pill-val accent" id="hud-anchor-coord">32.634563° N, 71.062262° E</span>
+        <span class="pill-badge">PAIR #2: FOOTPRINT CENTER</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="system-time">
+        <span class="time-label">UTC PASS EPOCH</span>
+        <span class="time-val" id="utc-clock">2023-10-06 04:28:07Z</span>
+      </div>
+      <button class="btn btn-accent" id="btn-open-upload">🚀 INGEST NEW PASS</button>
+      <button class="btn btn-primary" id="btn-zoom-center">TARGET RETICLE</button>
+    </div>
+  </header>
+
+  <!-- Visualization Mode Navigation Bar -->
+  <nav class="hud-nav-bar">
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="tab-mode-map" data-view="map">
+        <span class="tab-icon">🌍</span> MAPPED SWATH ON EARTH
+      </button>
+      <button class="nav-tab" id="tab-mode-original" data-view="original">
+        <span class="tab-icon">🛰️</span> IN-UI OVERLAPPING VISUALIZER
+      </button>
+      <button class="nav-tab" id="tab-mode-dual" data-view="dual">
+        <span class="tab-icon">⚡</span> DUAL SYNCHRONIZED INSPECTOR
+      </button>
+      <button class="nav-tab" id="tab-mode-composite" data-view="composite">
+        <span class="tab-icon">📊</span> VERIFICATION COMPOSITE
+      </button>
+    </div>
+    <a href="/noaa19" class="nav-tab">NOAA-19 GEOMETRY</a>
+    <a href="/noaa19/refined" class="nav-tab">COASTLINE REFINEMENT</a>
+    <div class="nav-status-badge">
+      <span class="badge-status-dot"></span>
+      <span class="badge-status-text">NOAA KLM MIRP DECOMPRESSION ACTIVE</span>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="hud-body">
+    <!-- Left Sidebar: Controls & Telemetry -->
+    <aside class="hud-sidebar">
+      <!-- Satellite Selection Panel -->
+      <section class="panel-card">
+        <h2 class="panel-heading"><span class="icon">🛰️</span> SATELLITE PLATFORM & PASS</h2>
+        
+        <div class="pass-select-group" style="margin-bottom: 12px;">
+          <label for="select-active-pass" style="font-size: 10px; font-family: var(--font-mono); color: var(--accent-cyan); display: block; margin-bottom: 4px;">ACTIVE SATELLITE PASS:</label>
+          <select id="select-active-pass" class="hud-select" style="width: 100%;">
+            <option value="noaa19_20231006_042128">NOAA-19 Oct 6 Pass (Benchmark)</option>
+          </select>
+        </div>
+
+        <div class="btn-group-toggle">
+          <button class="toggle-btn active" id="btn-sat-noaa19" data-sat="noaa19">NOAA-19 (33591)</button>
+          <button class="toggle-btn" id="btn-sat-noaa18" data-sat="noaa18">NOAA-18 (28654)</button>
+        </div>
+        <div class="meta-row">
+          <span class="meta-k">Instrument:</span>
+          <span class="meta-v">AVHRR/3 (6 Channels, ±55.37° Scan)</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-k">Orbit Model:</span>
+          <span class="meta-v highlight-green">SGP4 + WGS-84 Ellipsoid (Bowring)</span>
+        </div>
+      </section>
+
+      <!-- Precision Verification Landmarks -->
+      <section class="panel-card">
+        <h2 class="panel-heading"><span class="icon">🔍</span> VERIFICATION LANDMARKS</h2>
+        <p class="panel-subtext">Quick-jump to inspect feature alignment on both raw and mapped imagery:</p>
+        <div class="landmark-btn-group">
+          <button class="btn-landmark" data-id="diu" data-lat="20.70" data-lon="70.92" data-row="1192" data-col="600">
+            <span class="lm-name">📍 Diu Island (Kathiawar)</span>
+            <span class="lm-err">Independent error unmeasured</span>
+          </button>
+          <button class="btn-landmark" data-id="mumbai" data-lat="18.92" data-lon="72.83" data-row="1238" data-col="676">
+            <span class="lm-name">📍 Mumbai Harbor Coast</span>
+            <span class="lm-err">Independent error unmeasured</span>
+          </button>
+          <button class="btn-landmark" data-id="khambhat" data-lat="21.60" data-lon="72.40" data-row="1153" data-col="641">
+            <span class="lm-name">📍 Gulf of Khambhat Estuary</span>
+            <span class="lm-err">Independent error unmeasured</span>
+          </button>
+          <button class="btn-landmark" data-id="karachi" data-lat="24.86" data-lon="67.00" data-row="1076" data-col="446">
+            <span class="lm-name">📍 Karachi Shoreline</span>
+            <span class="lm-err">Independent error unmeasured</span>
+          </button>
+          <button class="btn-landmark" data-id="hormuz" data-lat="26.20" data-lon="56.40" data-row="1070" data-col="113">
+            <span class="lm-name">📍 Strait of Hormuz / Musandam</span>
+            <span class="lm-err">Independent error unmeasured</span>
+          </button>
+          <button class="btn-landmark best-anchor-btn" data-id="center" data-lat="32.634563" data-lon="71.062262" data-row="798" data-col="502">
+            <span class="lm-name">🎯 Footprint Center (Anchor)</span>
+            <span class="lm-err highlight-gold">Row 798, Col 502 [BEST]</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Overlay Layer Controls -->
+      <section class="panel-card">
+        <h2 class="panel-heading"><span class="icon">🗺️</span> GEOREFERENCED OVERLAY</h2>
+        <div class="switch-row">
+          <label class="switch-label" for="toggle-overlay">Show Reprojected Swath Overlay</label>
+          <input type="checkbox" id="toggle-overlay" checked>
+        </div>
+        <div class="switch-row">
+          <label class="switch-label" for="toggle-red-circles-side" style="color: #ff8888;">🔴 2 Red Verification Circles</label>
+          <input type="checkbox" id="toggle-red-circles-side" checked>
+        </div>
+        <div class="slider-row">
+          <div class="slider-header">
+            <span>NOAA-19 Opacity:</span>
+            <span id="opacity-val">46%</span>
+          </div>
+          <input type="range" id="overlay-opacity" min="0" max="100" value="46" class="hud-slider">
+        </div>
+        <div class="quick-btns" style="display: flex; flex-direction: column; gap: 6px;">
+          <button class="btn btn-sm btn-accent" id="btn-zoom-2points-side" style="background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #ff8888; font-weight: 700; width: 100%;">
+            🔴 Zoom to 2 Circled Points (Gujarat & Mumbai)
+          </button>
+          <div style="display: flex; gap: 6px;">
+            <button class="btn btn-sm btn-outline" id="btn-zoom-swath" style="flex: 1;">Fit Swath Bounds</button>
+            <button class="btn btn-sm btn-outline" id="btn-toggle-corners" style="flex: 1;">Toggle 6 Pairs</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- The Six Coordinate Pairs Panel -->
+      <section class="panel-card">
+        <h2 class="panel-heading"><span class="icon">📐</span> SIX COORDINATE PAIRS</h2>
+        <p class="panel-subtext">Computed via analytical ray tracing on WGS-84 oblate ellipsoid:</p>
+        <div class="coordinate-list" id="coord-pairs-container">
+          <div class="coord-item best-item">
+            <div class="coord-title">PAIR #2: FOOTPRINT CENTER (BEST ESTIMATE)</div>
+            <div class="coord-coords">32.634563° N, 71.062262° E</div>
+            <div class="coord-desc">True optical boresight WGS-84 surface intercept (h = 0.000 m). Anchors active pixel (798, 502).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pixel-to-Geodetic Engine -->
+      <section class="panel-card">
+        <h2 class="panel-heading"><span class="icon">🎯</span> PIXEL GEOLOCATION</h2>
+        <p class="panel-subtext">Trace individual detector pixel (row, col) to exact ground geodetics:</p>
+        <form id="pixel-form" class="pixel-form">
+          <div class="form-inputs">
+            <div class="input-group">
+              <label for="input-row">Row (0–1596):</label>
+              <input type="number" id="input-row" value="798" min="0" max="1596">
+            </div>
+            <div class="input-group">
+              <label for="input-col">Col (0–1039):</label>
+              <input type="number" id="input-col" value="502" min="0" max="1039">
+            </div>
+          </div>
+          <div class="pill-presets">
+            <button type="button" class="btn-pill" data-row="798" data-col="502">Center (798, 502)</button>
+            <button type="button" class="btn-pill" data-row="1192" data-col="600">Diu (1192, 600)</button>
+            <button type="button" class="btn-pill" data-row="1238" data-col="676">Mumbai (1238, 676)</button>
+            <button type="button" class="btn-pill" data-row="0" data-col="48">Top-Left Active</button>
+            <button type="button" class="btn-pill" data-row="0" data-col="956">Top-Right Active</button>
+          </div>
+          <button type="submit" class="btn btn-accent btn-block" style="margin-top: 8px;">COMPUTE WGS-84 GROUND POINT</button>
+        </form>
+
+        <!-- Result Box -->
+        <div class="result-box" id="pixel-result" style="display: none;">
+          <div class="result-row">
+            <span class="res-k">WGS-84 Geodetic Lat/Lon:</span>
+            <span class="res-v accent" id="res-wgs84-latlon">-</span>
+          </div>
+          <div class="result-row">
+            <span class="res-k">Spherical Model Lat/Lon:</span>
+            <span class="res-v" id="res-sphere-latlon">-</span>
+          </div>
+          <div class="result-row highlight-warn">
+            <span class="res-k">Sphere–ellipsoid difference:</span>
+            <span class="res-v bold" id="res-error-km">-</span>
+          </div>
+          <div class="result-row">
+            <span class="res-k">Ellipsoidal Height:</span>
+            <span class="res-v" id="res-alt">0.000 m (Exact Surface)</span>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Main Viewport Area (Tabbed Views) -->
+    <section class="hud-main-viewport">
+      <!-- VIEW 1: Leaflet Georeferenced Earth Map -->
+      <div class="viewport-view active" id="view-map-container">
+        <!-- Floating Map Verification Control Bar (Matching user's reference image) -->
+        <div class="map-top-bar">
+          <div class="map-top-left">
+            <button class="btn btn-sm btn-accent" id="btn-quick-2points" style="background: rgba(239, 68, 68, 0.25); border: 1.5px solid #ef4444; color: #ff8888; font-weight: 700; box-shadow: 0 0 12px rgba(239, 68, 68, 0.4);">
+              🔴 VERIFY 2 RED CIRCLED POINTS (GUJARAT & MUMBAI)
+            </button>
+            <button class="btn btn-sm btn-outline" id="btn-map-zoom-pass">
+              🗺️ Zoom to Full Swath
+            </button>
+          </div>
+          <div class="map-top-center">
+            <span class="slider-label" style="color: #fff; font-weight: 600; font-family: var(--font-mono); font-size: 11px;">NOAA-19 Opacity:</span>
+            <input type="range" id="map-quick-opacity" min="0" max="100" value="46" class="hud-slider-sm">
+            <span id="map-quick-opacity-val" class="mono accent" style="color: var(--accent-gold); font-weight: 700;">46%</span>
+          </div>
+          <div class="map-top-right">
+            <label class="toolbar-toggle" style="font-size: 11px; color: #ff8888; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+              <input type="checkbox" id="map-toggle-red-circles" checked>
+              <span>Show 2 Red Circles</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="map"></div>
+
+        <!-- Floating Map Info Badge -->
+        <div class="map-overlay-badge">
+          <div class="badge-title">WGS-84 OBLATE ELLIPSOID OVERLAY</div>
+          <div class="badge-sub">Bilinear Equirectangular Reprojection | EPSG:4326</div>
+          <div class="badge-row">
+            <span>Active Pass:</span> <strong id="badge-sat-name">NOAA-19</strong>
+          </div>
+          <div class="badge-row">
+            <span>Swath Width:</span> <strong>~2,900 km (110.74° FOV)</strong>
+          </div>
+          <div class="badge-row">
+            <span>Cursor Lat/Lon:</span> <span class="accent mono" id="mouse-coords">Hover over map</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: In-UI Overlapping Visualizer (Blend & Split Curtain) -->
+      <div class="viewport-view" id="view-original-container">
+        <div class="view-toolbar">
+          <div class="toolbar-left">
+            <span class="toolbar-title">IN-UI OVERLAPPING VISUALIZER</span>
+            
+            <!-- Comparison Mode Selectors -->
+            <div class="btn-group-sm" id="orig-mode-group">
+              <button class="btn btn-sm btn-outline active" id="btn-mode-blend">🎚️ CROSSFADE BLEND</button>
+              <button class="btn btn-sm btn-outline" id="btn-mode-curtain">✂️ SPLIT CURTAIN (SWIPE)</button>
+              <button class="btn btn-sm btn-outline" id="btn-mode-blink">⚡ BLINK</button>
+            </div>
+
+            <!-- Blend Opacity Slider -->
+            <div class="slider-inline" id="orig-blend-control">
+              <span class="slider-label">Overlay Opacity:</span>
+              <input type="range" id="orig-blend-slider" min="0" max="100" value="100" class="hud-slider-sm">
+              <span id="orig-blend-val" class="mono accent">100%</span>
+            </div>
+
+            <!-- Curtain Split Slider -->
+            <div class="slider-inline" id="orig-curtain-control" style="display: none;">
+              <span class="slider-label">Swipe Position:</span>
+              <input type="range" id="orig-curtain-slider" min="0" max="100" value="50" class="hud-slider-sm">
+              <span id="orig-curtain-val" class="mono accent">50%</span>
+            </div>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="landmark-quick-pills">
+              <span class="quick-pill-label">Inspect:</span>
+              <button class="btn-quick-pill" data-row="1192" data-col="600">Diu</button>
+              <button class="btn-quick-pill" data-row="1238" data-col="676">Mumbai</button>
+              <button class="btn-quick-pill" data-row="1153" data-col="641">Khambhat</button>
+              <button class="btn-quick-pill" data-row="1070" data-col="113">Hormuz</button>
+              <button class="btn-quick-pill" data-row="798" data-col="502">Center</button>
+            </div>
+            <span class="toolbar-info" id="orig-cursor-info">Row: -, Col: -</span>
+          </div>
+        </div>
+
+        <div class="image-viewer-scroll" id="orig-scroll-box">
+          <div class="image-container-relative" id="orig-img-wrapper">
+            <!-- Base Layer: Raw Satellite Image -->
+            <img id="orig-base-img" class="pass-layer base-layer" src="/static/overlays/noaa19_20231006_042128_raw.jpg" alt="Raw Satellite Pass">
+            
+            <!-- Overlay Layer: Transparent Vector Layer (Coastlines, Graticule, Borders) -->
+            <img id="orig-overlay-img" class="pass-layer overlay-layer" src="/static/overlays/noaa19_20231006_042128_raw_vector_overlay.png" alt="Geographic Vector Overlay">
+            
+            <!-- Split Curtain Divider Line & Draggable Handle -->
+            <div class="curtain-divider" id="curtain-divider" style="display: none;">
+              <div class="curtain-handle">◀ ▶</div>
+            </div>
+
+            <!-- Coordinate Anchor Reticle -->
+            <div class="reticle-marker" id="orig-reticle"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 3: Dual Synchronized Inspector -->
+      <div class="viewport-view" id="view-dual-container">
+        <div class="dual-split-pane">
+          <!-- Left: Original Raw Pass -->
+          <div class="dual-half-panel" id="dual-left-panel">
+            <div class="dual-panel-header">
+              <span>🛰️ RAW SATELLITE PASS (DETECTOR FRAME)</span>
+              <span class="dual-coords mono" id="dual-left-coords">Row: 1192, Col: 600</span>
+            </div>
+            <div class="dual-image-wrapper" id="dual-left-scroll">
+              <img id="dual-orig-img" src="/static/noaa19_original_with_mapped_overlay.png" alt="Original Pass with Coastlines">
+              <div class="reticle-marker" id="dual-orig-reticle"></div>
+            </div>
+          </div>
+
+          <!-- Right: Mapped Swath on Earth Map -->
+          <div class="dual-half-panel" id="dual-right-panel">
+            <div class="dual-panel-header">
+              <span>🌍 MAPPED ORTHORECTIFIED SWATH (WGS-84 EPSG:4326)</span>
+              <span class="dual-coords mono" id="dual-right-coords">Lat: 20.70° N, Lon: 70.92° E</span>
+            </div>
+            <div class="dual-map-wrapper">
+              <div id="dual-map"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 4: Full Verification Composite Graphic -->
+      <div class="viewport-view" id="view-composite-container">
+        <div class="composite-viewer-scroll">
+          <img src="/static/noaa19_precision_verification_composite.png" alt="Precision Verification Composite Graphic" class="composite-img">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ingest Satellite Pass Modal -->
+  <div class="modal-backdrop" id="upload-modal" style="display: none;">
+    <div class="hud-modal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="icon">🛰️</span>
+          <h2>INGEST & GEOREFERENCE SATELLITE PASS</h2>
+        </div>
+        <button class="modal-close" id="btn-close-upload">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-desc">
+          Upload <strong>any generic satellite pass image</strong> (NOAA-19, NOAA-18, NOAA-15, etc.). The WGS-84 oblate ellipsoid engine dynamically calculates SGP4 orbits, decompresses MIRP scanlines, and generates both high-precision georeferenced maps and overlapping in-UI vector overlays with <strong>zero hardcoding</strong>.
+        </p>
+
+        <!-- Dropzone Area -->
+        <div class="dropzone" id="pass-dropzone">
+          <div class="dropzone-icon">📥</div>
+          <div class="dropzone-title">DRAG & DROP SATELLITE PASS IMAGE HERE</div>
+          <div class="dropzone-subtitle">or click to browse local files (.jpg, .png, .jpeg)</div>
+          <input type="file" id="input-pass-file" accept="image/*" style="display: none;">
+          <div class="selected-file-badge" id="selected-file-name" style="display: none;"></div>
+        </div>
+
+        <!-- Local File or WAV Path Input -->
+        <div class="form-field" style="margin-bottom: 12px;">
+          <label for="input-local-path" style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+            <span>ENTER LOCAL DISK FILE OR WAV PATH:</span>
+            <span style="background: rgba(0,245,212,0.15); color: var(--accent-cyan); font-size: 9px; padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono);">RF64 / IQ AUDIO SUPPORTED</span>
+          </label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="input-local-path" placeholder="e.g. D:\capstone\New folder\10-40-22_137349680Hz.wav" class="hud-input" style="flex: 1;">
+            <button type="button" class="btn btn-outline" id="btn-parse-local-wav" style="font-size: 10px; white-space: nowrap;">INSPECT WAV</button>
+          </div>
+        </div>
+
+        <!-- WAV Inspection Card -->
+        <div id="wav-inspection-card" class="panel-card" style="display: none; background: rgba(0,0,0,0.5); border: 1px solid var(--accent-cyan); margin-bottom: 12px; padding: 10px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <strong style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 11px;">📻 RF64 BASEBAND I/Q TELEMETRY DECODED</strong>
+            <span id="wav-badge-sat" class="badge" style="background: var(--accent-cyan); color: #000; font-weight: bold; font-size: 10px; padding: 2px 6px; border-radius: 4px;">NOAA-19</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-size: 10px; font-family: var(--font-mono); color: var(--text-secondary);">
+            <div>File Size: <span id="wav-val-size" style="color: #fff;">4.82 GB</span></div>
+            <div>Sample Rate: <span id="wav-val-rate" style="color: #fff;">2.4 MSPS</span></div>
+            <div>Frequency: <span id="wav-val-freq" style="color: #fff;">137.350 MHz</span></div>
+            <div>Duration: <span id="wav-val-duration" style="color: #fff;">8m 59s</span></div>
+            <div style="grid-column: span 2;">Epoch UTC: <span id="wav-val-time" style="color: var(--accent-cyan);">2023-07-11 05:10:22 UTC</span></div>
+          </div>
+        </div>
+
+        <div class="form-row-grid">
+          <div class="form-field">
+            <label for="select-upload-sat">Satellite Platform:</label>
+            <select id="select-upload-sat" class="hud-select">
+              <option value="AUTO">Auto-detect from filename</option>
+              <option value="NOAA-19">NOAA-19 (NORAD 33591)</option>
+              <option value="NOAA-18">NOAA-18 (NORAD 28654)</option>
+              <option value="NOAA-15">NOAA-15 (NORAD 25338)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="input-upload-time">Observation Epoch (UTC):</label>
+            <input type="text" id="input-upload-time" placeholder="Auto-detect or YYYY-MM-DD HH:MM:SS" class="hud-input">
+          </div>
+        </div>
+
+        <!-- Pre-configured Quick Test Passes -->
+        <div class="preset-section">
+          <span class="preset-title">Or click to select a local dataset on disk:</span>
+          <div class="preset-pills">
+            <button type="button" class="btn-preset-pill" data-path="D:\capstone\New folder\10-40-22_137349680Hz.wav" data-sat="NOAA-19">
+              NOAA-19 July 11 Pass (5.17 GB WAV)
+            </button>
+            <button type="button" class="btn-preset-pill" data-path="D:\capstone\1-july-2024\11-35-52_137966364Hz.wav" data-sat="NOAA-18">
+              NOAA-18 July 1 Pass (5.17 GB WAV)
+            </button>
+            <button type="button" class="btn-preset-pill" data-path="D:\capstone\NOAA18 2023-07-28  11-00AM HVCT FALSE color Elevaton 82.jpg" data-sat="NOAA-18">
+              NOAA-18 July 28 Pass (Elev 82)
+            </button>
+            <button type="button" class="btn-preset-pill" data-path="images/NOAA19 2023-10-06  10-07AM HVCT False color Elevaton 53.jpg" data-sat="NOAA-19" data-time="2023-10-06T04:21:28Z">
+              NOAA-19 Benchmark (Oct 6, 2023)
+            </button>
+          </div>
+        </div>
+
+        <!-- Processing Progress Indicator -->
+        <div class="progress-wrap" id="upload-progress" style="display: none;">
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-status-text" id="progress-status">Propagating SGP4 ephemeris & solving oblate ellipsoid intercepts...</div>
+        </div>
+
+        <div class="error-banner" id="upload-error" style="display: none;"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="btn-cancel-upload">CANCEL</button>
+        <button class="btn btn-accent" id="btn-process-pass">COMPUTE & OVERLAY PASS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Application Controller -->
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>

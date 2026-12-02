@@ -1,0 +1,140 @@
+{
+  "ok": true,
+  "pass_id": "noaa18_20240701_060700",
+  "satellite": "NOAA-18",
+  "tle_epoch": "2024-07-01 06:07:00+00:00",
+  "source_image": "Noaa18 01-07-2024 11-37AM HVCT False color Elevation 70.jpg",
+  "source_resolution": [
+    940,
+    852
+  ],
+  "overlay_resolution": [
+    2400,
+    2115
+  ],
+  "projection": "EPSG:3857 (WGS-84 Web Mercator Conformal)",
+  "bounds": {
+    "south": 6.25236366616766,
+    "north": 35.8333583306225,
+    "west": 54.08264179103929,
+    "east": 90.58718643781873
+  },
+  "active_pixel_bounds": [
+    0,
+    906
+  ],
+  "selected_best_coordinate": {
+    "name": "Footprint Center (Optical Boresight WGS-84 Intersection)",
+    "latitude": 21.52021569163565,
+    "longitude": 71.18537008951716,
+    "pixel_row": 426,
+    "pixel_col": 470,
+    "timestamp_utc": "2024-07-01T06:10:33+00:00",
+    "selected_as_best": true,
+    "rationale": "Direct ground intersection of the central detector optical axis on the WGS-84 oblate ellipsoid. Anchors active image pixel (row 426, col 470) with zero ellipsoidal height (h = 0.000 m)."
+  },
+  "six_coordinate_pairs": {
+    "pair_1_sub_satellite": {
+      "name": "Sub-Satellite Point (Nadir Orbital Projection)",
+      "latitude": 21.5223266941338,
+      "longitude": 71.18537008951716,
+      "altitude_km": 857.722089009183,
+      "timestamp_utc": "2024-07-01T06:10:33+00:00"
+    },
+    "pair_2_footprint_center": {
+      "name": "Footprint Center (Optical Boresight WGS-84 Intersection)",
+      "latitude": 21.52021569163565,
+      "longitude": 71.18537008951716,
+      "pixel_row": 426,
+      "pixel_col": 470,
+      "timestamp_utc": "2024-07-01T06:10:33+00:00",
+      "selected_as_best": true,
+      "rationale": "Direct ground intersection of the central detector optical axis on the WGS-84 oblate ellipsoid. Anchors active image pixel (row 426, col 470) with zero ellipsoidal height (h = 0.000 m)."
+    },
+    "pair_3_top_left": {
+      "name": "Swath Top-Left Corner (Row 0, Active Col 0)",
+      "latitude": 35.33187962274277,
+      "longitude": 58.21270828868674,
+      "scan_angle_deg": -55.26
+    },
+    "pair_4_top_right": {
+      "name": "Swath Top-Right Corner (Row 0, Active Col 906)",
+      "latitude": 30.370587597486615,
+      "longitude": 90.08791582478591,
+      "scan_angle_deg": 55.37
+    },
+    "pair_5_bottom_left": {
+      "name": "Swath Bottom-Left Corner (Row 851, Active Col 0)",
+      "latitude": 10.988476021301404,
+      "longitude": 54.58227697848719,
+      "scan_angle_deg": -55.26
+    },
+    "pair_6_bottom_right": {
+      "name": "Swath Bottom-Right Corner (Row 851, Active Col 906)",
+      "latitude": 6.753790797771336,
+      "longitude": 81.78459784078632,
+      "scan_angle_deg": 55.37
+    }
+  },
+  "urls": {
+    "georeferenced_swath": "/static/overlays/noaa18_20240701_060700_georeferenced_swath.png",
+    "raw_vector_overlay": "/static/overlays/noaa18_20240701_060700_raw_vector_overlay.png",
+    "raw_composite": "/static/overlays/noaa18_20240701_060700_raw_composite.jpg",
+    "raw_image": "/static/overlays/noaa18_20240701_060700_raw.jpg"
+  },
+  "processing_time_seconds": 81.44,
+  "created_at_utc": "2026-10-11T19:27:54.398063+00:00",
+  "display_name": "NOAA-18 \u2014 01 Jul 2024 11:37 AM (El 70\u00b0)",
+  "max_elevation_deg": 70,
+  "local_time_ist": "11:37 AM IST",
+  "audio_file": "11-35-52_137966364Hz.wav",
+  "audio_freq_mhz": 137.966,
+  "audio_metadata": {
+    "ok": true,
+    "file_name": "11-35-52_137966364Hz.wav",
+    "file_path": "C:\\Users\\dolli\\OneDrive\\Desktop\\caps_images\\1-july-2024\\11-35-52_137966364Hz.wav",
+    "file_size_bytes": 5172166736,
+    "file_size_gb": 4.817,
+    "container_format": "RF64 (64-bit)",
+    "sample_rate_hz": 2400000,
+    "sample_rate_msps": 2.4,
+    "channels": 2,
+    "channel_type": "Baseband I/Q (Quadrature)",
+    "bits_per_sample": 16,
+    "total_samples": 1293041664,
+    "duration_seconds": 538.77,
+    "duration_formatted": "8m 58s",
+    "center_frequency_hz": 137966364.0,
+    "center_frequency_mhz": 137.96636,
+    "predicted_satellite": "NOAA-18",
+    "start_time_utc": "2024-07-01T06:05:52+00:00",
+    "end_time_utc": "2024-07-01T06:14:50.767360+00:00",
+    "sibling_images": [
+      {
+        "filename": "Noaa18 01-07-2024 11-37AM HVCT False color Elevation 70.jpg",
+        "path": "C:\\Users\\dolli\\OneDrive\\Desktop\\caps_images\\1-july-2024\\Noaa18 01-07-2024 11-37AM HVCT False color Elevation 70.jpg",
+        "size_bytes": 361158
+      },
+      {
+        "filename": "Noaa18 01-07-2024 11-37AM MSA Elevation 70.jpg",
+        "path": "C:\\Users\\dolli\\OneDrive\\Desktop\\caps_images\\1-july-2024\\Noaa18 01-07-2024 11-37AM MSA Elevation 70.jpg",
+        "size_bytes": 373037
+      },
+      {
+        "filename": "Noaa18 01-07-2024 11-37AM Thermal Elevation 70.jpg",
+        "path": "C:\\Users\\dolli\\OneDrive\\Desktop\\caps_images\\1-july-2024\\Noaa18 01-07-2024 11-37AM Thermal Elevation 70.jpg",
+        "size_bytes": 344287
+      },
+      {
+        "filename": "Noaa18 01-07-2024 11-37AM Vegetation Elevation 70.jpg",
+        "path": "C:\\Users\\dolli\\OneDrive\\Desktop\\caps_images\\1-july-2024\\Noaa18 01-07-2024 11-37AM Vegetation Elevation 70.jpg",
+        "size_bytes": 540546
+      }
+    ],
+    "primary_image": {
+      "filename": "Noaa18 01-07-2024 11-37AM HVCT False color Elevation 70.jpg",
+      "path": "C:\\Users\\dolli\\OneDrive\\Desktop\\caps_images\\1-july-2024\\Noaa18 01-07-2024 11-37AM HVCT False color Elevation 70.jpg",
+      "size_bytes": 361158
+    }
+  }
+}

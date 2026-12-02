@@ -1,0 +1,87 @@
+{
+  "ok": true,
+  "pass_id": "noaa18_20240701_060700",
+  "satellite": "NOAA-18",
+  "tle_epoch": "2024-07-01 06:07:00+00:00",
+  "source_image": "Noaa18 01-07-2024 11-37AM HVCT False color Elevation 70.jpg",
+  "source_resolution": [
+    1040,
+    852
+  ],
+  "overlay_resolution": [
+    1600,
+    1406
+  ],
+  "projection": "EPSG:3857 (WGS-84 Web Mercator Conformal)",
+  "bounds": {
+    "south": 6.253790797771336,
+    "north": 35.83386625217505,
+    "west": 53.995507107467915,
+    "east": 90.58791582478591
+  },
+  "active_pixel_bounds": [
+    48,
+    956
+  ],
+  "selected_best_coordinate": {
+    "name": "Footprint Center (Optical Boresight WGS-84 Intersection)",
+    "latitude": 21.52021569163565,
+    "longitude": 71.18537008951716,
+    "pixel_row": 426,
+    "pixel_col": 502,
+    "timestamp_utc": "2024-07-01T06:10:33+00:00",
+    "selected_as_best": true,
+    "rationale": "Direct ground intersection of the central detector optical axis on the WGS-84 oblate ellipsoid. Anchors active image pixel (row 426, col 502) with zero ellipsoidal height (h = 0.000 m)."
+  },
+  "six_coordinate_pairs": {
+    "pair_1_sub_satellite": {
+      "name": "Sub-Satellite Point (Nadir Orbital Projection)",
+      "latitude": 21.5223266941338,
+      "longitude": 71.18537008951716,
+      "altitude_km": 857.722089009183,
+      "timestamp_utc": "2024-07-01T06:10:33+00:00"
+    },
+    "pair_2_footprint_center": {
+      "name": "Footprint Center (Optical Boresight WGS-84 Intersection)",
+      "latitude": 21.52021569163565,
+      "longitude": 71.18537008951716,
+      "pixel_row": 426,
+      "pixel_col": 502,
+      "timestamp_utc": "2024-07-01T06:10:33+00:00",
+      "selected_as_best": true,
+      "rationale": "Direct ground intersection of the central detector optical axis on the WGS-84 oblate ellipsoid. Anchors active image pixel (row 426, col 502) with zero ellipsoidal height (h = 0.000 m)."
+    },
+    "pair_3_top_left": {
+      "name": "Swath Top-Left Corner (Row 0, Active Col 48)",
+      "latitude": 35.33386625217505,
+      "longitude": 58.10820742813664,
+      "scan_angle_deg": -55.37
+    },
+    "pair_4_top_right": {
+      "name": "Swath Top-Right Corner (Row 0, Active Col 956)",
+      "latitude": 30.370587597486615,
+      "longitude": 90.08791582478591,
+      "scan_angle_deg": 55.37
+    },
+    "pair_5_bottom_left": {
+      "name": "Swath Bottom-Left Corner (Row 851, Active Col 48)",
+      "latitude": 10.998365621419282,
+      "longitude": 54.495507107467915,
+      "scan_angle_deg": -55.37
+    },
+    "pair_6_bottom_right": {
+      "name": "Swath Bottom-Right Corner (Row 851, Active Col 956)",
+      "latitude": 6.753790797771336,
+      "longitude": 81.78459784078632,
+      "scan_angle_deg": 55.37
+    }
+  },
+  "urls": {
+    "georeferenced_swath": "/static/overlays/noaa18_20240701_060700_georeferenced_swath.png",
+    "raw_vector_overlay": "/static/overlays/noaa18_20240701_060700_raw_vector_overlay.png",
+    "raw_composite": "/static/overlays/noaa18_20240701_060700_raw_composite.jpg",
+    "raw_image": "/static/overlays/noaa18_20240701_060700_raw.jpg"
+  },
+  "processing_time_seconds": 5.47,
+  "created_at_utc": "2026-09-30T14:29:00.980159+00:00"
+}

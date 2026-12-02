@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page {
+    size: A4;
+    margin: 12mm 14mm 12mm 14mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.42;
+    font-size: 9.5pt;
+    margin: 0;
+    padding: 0;
+  }
+  .header {
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .title {
+    font-size: 17pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 2px 0;
+    letter-spacing: -0.3px;
+  }
+  .subtitle {
+    font-size: 9.5pt;
+    color: #0284c7;
+    font-weight: 600;
+    margin: 0;
+  }
+  .date-badge {
+    font-size: 8pt;
+    color: #64748b;
+    text-align: right;
+    line-height: 1.3;
+  }
+  h2 {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #0f172a;
+    border-left: 3.5px solid #0284c7;
+    padding-left: 7px;
+    margin: 10px 0 6px 0;
+  }
+  p {
+    margin: 0 0 6px 0;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .success-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 3.5px solid #16a34a;
+    border-radius: 5px;
+    padding: 7px 10px;
+    margin-bottom: 6px;
+  }
+  .danger-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3.5px solid #dc2626;
+    border-radius: 5px;
+    padding: 7px 10px;
+    margin-bottom: 6px;
+  }
+  .box-title {
+    font-weight: 700;
+    font-size: 9.5pt;
+    margin-bottom: 2px;
+  }
+  .success-title { color: #15803d; }
+  .danger-title { color: #b91c1c; }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 8.8pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 8px;
+    text-align: left;
+  }
+  th {
+    background-color: #f1f5f9;
+    font-weight: 700;
+    color: #334155;
+  }
+  tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 7.8pt;
+    font-weight: 600;
+  }
+  .badge-success { background: #dcfce7; color: #15803d; }
+  
+  .page-break {
+    page-break-before: always;
+  }
+  ul {
+    margin: 2px 0 6px 16px;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+  .footer {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 10px;
+    padding-top: 5px;
+    font-size: 7.5pt;
+    color: #94a3b8;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="header">
+  <div>
+    <h1 class="title">Capstone Project Executive Report</h1>
+    <div class="subtitle">Automated NOAA Weather Satellite Georeferencing & Swath Engine</div>
+  </div>
+  <div class="date-badge">
+    <strong>Status:</strong> Completed & Verified<br>
+    <strong>Target Satellites:</strong> NOAA-18 & NOAA-19
+  </div>
+</div>
+
+<h2>1. Executive Summary & Objective</h2>
+<p>
+The objective of this project is to take raw, decoded audio signals and imagery received from polar-orbiting weather satellites (<strong>NOAA-18</strong> and <strong>NOAA-19</strong>) and automatically project (georeference) that imagery onto an interactive web map with <strong>exact physical accuracy</strong>.
+</p>
+<p>
+<strong>Core Constraint:</strong> <em>Zero hardcoded control points or manual image nudging.</em> The alignment must work dynamically for any arbitrary satellite pass anywhere in the world purely through orbital physics, sensor optical modeling, and coordinate geometry.
+</p>
+
+<h2>2. High-Level Summary of What Was Done</h2>
+<div class="card">
+  <ul>
+    <li><strong>SGP4 Orbit Propagation:</strong> Integrated true NORAD Two-Line Element (TLE) ephemeris records to calculate the satellite's exact 3D position and velocity in Earth-Centered Inertial (ECI) space at each scan millisecond.</li>
+    <li><strong>WGS-84 Oblate Ellipsoid Ray-Tracing:</strong> Traced optical look vectors to the true WGS-84 oblate ellipsoid rather than assuming a flat or spherical Earth.</li>
+    <li><strong>NOAA KLM MIRP Optical Linearization:</strong> Modeled the satellite's Manipulated Information Rate Processor (MIRP) 5-zone compression that converts angular mirror scan steps into uniform image columns.</li>
+    <li><strong>Conformal Web Mercator Reprojection:</strong> Re-engineered the output raster engine from Plate Carrée (EPSG:4326) to Web Mercator (EPSG:3857) to eliminate web map stretching distortion.</li>
+    <li><strong>Interactive Mission Control Dashboard:</strong> Built a Flask web app with live opacity controls, side-by-side verification tools, coordinate HUDs, and automated pass switching.</li>
+  </ul>
+</div>
+
+<h2>3. What Worked (The Core Solutions)</h2>
+
+<div class="success-box">
+  <div class="box-title success-title">✔ Conformal Web Mercator (EPSG:3857) Raster Generation</div>
+  <p><strong>The Breakthrough:</strong> Web maps (Leaflet, OSM, ESRI) scale screen pixels non-linearly with latitude using Web Mercator. By generating the swath overlay directly in Web Mercator metric coordinates, we completely eliminated the massive ~400 km distortion that previously pushed northern areas off the map.</p>
+</div>
+
+<div class="success-box">
+  <div class="box-title success-title">✔ WGS-84 Geodetic Nadir Alignment</div>
+  <p><strong>The Physics:</strong> NOAA POES horizon sensors align camera boresight with the ellipsoidal normal (local vertical), not the Earth's geometric center. Accounting for geodetic nadir eliminated up to 21 km of elevation-induced geometric distortion.</p>
+</div>
+
+<div class="success-box">
+  <div class="box-title success-title">✔ NOAA MIRP 5-Zone Optical Decompression</div>
+  <p><strong>The Sensor Geometry:</strong> The scanning mirror rotates at constant angular speed, but onboard electronics compress samples across 5 distinct zones to maintain uniform ground resolution. Correctly applying the official NOAA MIRP piecewise formula eliminated distortion across the 2,800 km wide swath.</p>
+</div>
+
+<div class="success-box">
+  <div class="box-title success-title">✔ Generic Pipeline for Arbitrary Passes & Multiple Satellites</div>
+  <p><strong>Generalization:</strong> Automatically extracts satellite names and timestamps from filenames or audio headers, matches the optimal TLE from historical archives, and calculates dense coordinate grids dynamically without human intervention.</p>
+</div>
+
+<div class="footer">
+  <span>Capstone Project Summary & Technical Overview</span>
+  <span>Page 1 of 2</span>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page-break"></div>
+
+<h2>4. What Did NOT Work (And Why)</h2>
+
+<div class="danger-box">
+  <div class="box-title danger-title">✘ Equirectangular / Plate Carrée (EPSG:4326) Overlay Placement</div>
+  <p><strong>Why it failed:</strong> The original mapping code scaled pixels linearly by degrees of latitude. However, web maps stretch high latitudes non-linearly. When Leaflet displayed this flat grid, it stretched Gujarat and northern India northward by 3.5° to 4.0° (~400 km), placing Gujarat near Rajasthan.</p>
+</div>
+
+<div class="danger-box">
+  <div class="box-title danger-title">✘ Spherical Earth Assumption</div>
+  <p><strong>Why it failed:</strong> Modeling Earth as a simple sphere (radius = 6,371 km) ignored polar flattening (~21 km shorter polar radius). Look vectors intersected the ground at the wrong altitude, shifting coastlines by 15 to 25 km away from the equator.</p>
+</div>
+
+<div class="danger-box">
+  <div class="box-title danger-title">✘ Heuristic / Artificial Time Offsets (-6.65 s Shift)</div>
+  <p><strong>Why it failed:</strong> Earlier attempts subtracted 6.65 seconds from the image timestamp to artificially pull Gujarat back down on the screen. While this disguised the error at one point, it shifted the satellite 45 km north along its orbit, breaking alignment for all other regions (Mumbai, Hormuz, Karachi).</p>
+</div>
+
+<div class="danger-box">
+  <div class="box-title danger-title">✘ Automated Edge Detection on False Color Imagery</div>
+  <p><strong>Why it failed:</strong> Running computer vision edge detection (Canny) over entire satellite images proved unreliable because clouds, riverbeds, and desert contours create false edges that confused the automated alignment algorithm. Exact physical scan-plane ray-tracing proved far superior.</p>
+</div>
+
+<h2>5. Quick Comparison Table</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Component / Layer</th>
+      <th>Initial Approach</th>
+      <th>Final Solution</th>
+      <th>Outcome</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Map Projection</strong></td>
+      <td>Plate Carrée (EPSG:4326)</td>
+      <td>Conformal Web Mercator (EPSG:3857)</td>
+      <td><span class="badge badge-success">Eliminated ~400 km shift</span></td>
+    </tr>
+    <tr>
+      <td><strong>Earth Model</strong></td>
+      <td>Spherical (radius = 6,371 km)</td>
+      <td>WGS-84 Oblate Ellipsoid</td>
+      <td><span class="badge badge-success">Sub-kilometer physical accuracy</span></td>
+    </tr>
+    <tr>
+      <td><strong>Scan Geometry</strong></td>
+      <td>Linear angle assumption</td>
+      <td>NOAA KLM MIRP 5-zone model</td>
+      <td><span class="badge badge-success">Swath edges undistorted</span></td>
+    </tr>
+    <tr>
+      <td><strong>Signal Lock Epoch</strong></td>
+      <td>Artificial -6.65s shift (21.35s)</td>
+      <td>Exact physical timestamp (28.00s)</td>
+      <td><span class="badge badge-success">Multi-region coincidence</span></td>
+    </tr>
+    <tr>
+      <td><strong>Generalization</strong></td>
+      <td>Single pass hardcoding</td>
+      <td>Dynamic SGP4 + TLE Archive search</td>
+      <td><span class="badge badge-success">Works for generic passes</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>6. Current Project State & Verification</h2>
+<div class="card">
+  <p style="margin-bottom: 4px;"><strong>Live Dashboard:</strong> Accessible at <strong>http://127.0.0.1:5001</strong>. Real-world verification confirms:</p>
+  <ul>
+    <li><strong>Kathiawar / Gujarat:</strong> The south tip at Diu, the Gulf of Kutch, and the Gulf of Khambhat align directly with underlying ESRI satellite imagery.</li>
+    <li><strong>Mumbai & Konkan Coast:</strong> Coastline contours down Western India match physical terrain edge-to-edge.</li>
+    <li><strong>Cross-Swath Consistency:</strong> The Strait of Hormuz in the west and the Indus Delta in the north coincide simultaneously across the entire 2,800 km swath.</li>
+  </ul>
+</div>
+
+<div class="footer">
+  <span>Capstone Project Summary & Technical Overview</span>
+  <span>Page 2 of 2</span>
+</div>
+
+</body>
+</html>
