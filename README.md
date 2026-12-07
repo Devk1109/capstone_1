@@ -11,7 +11,7 @@ python image_map_app.py --batch --georeference-mode refined --output-dir mapped_
 python image_map_app.py
 ```
 
-Open `mapped_overlays/geometry/map.html` or `mapped_overlays/refined/map.html` directly in a browser. Both exports contain their rasters and Natural Earth coastline vectors and work offline. The live map at `http://127.0.0.1:8000/` uses Leaflet and online basemap tiles. Its mode selector recalculates the layers. The command `python main.py` in the root prints single-image navigation coordinates. The separate Flask dashboard keeps its existing installation and launch commands in `UI/nocapp-add-on-work/`.
+Open `mapped_overlays/geometry/map.html` or `mapped_overlays/refined/map.html` directly in a browser. Both exports contain their rasters and Natural Earth coastline vectors and work offline. The live map at `http://127.0.0.1:8000/` uses Leaflet and online basemap tiles. Its mode selector recalculates the layers. The command `python image_map_app.py` in the root prints single-image navigation coordinates. The separate Flask dashboard keeps its existing installation and launch commands in `UI/nocapp-add-on-work/`.
 
 ## Inputs and placement
 
